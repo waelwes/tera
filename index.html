@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TERA | E-commerce Warehouse Management System</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo" style="display: flex; align-items: center;">
+                <a href="index.html"><img src="logo/logo.png" alt="TERA Logo" style="height: 32px;"></a>
+            </div>
+            <div class="nav-links">
+                <a href="#features">Features</a>
+                <a href="about.html">About</a>
+                <a href="pricing.html">Pricing</a>
+                <a href="contact.html">Contact</a>
+                <a href="dashboard.html" class="btn-primary">Access Dashboard</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1>Scale Your Warehouse Operations with <span class="text-gradient">Precision</span>.</h1>
+                <p>TERA is the modern, data-driven Warehouse Management System designed specifically for fast-growing
+                    e-commerce brands.</p>
+                <div class="hero-cta">
+                    <a href="dashboard.html" class="btn-primary btn-large">Enter Dashboard Demo</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="glow-orb"></div>
+                <div class="hero-form-card">
+                    <h3>Ship Faster Today</h3>
+                    <p>Connect your store and start fulfilling orders immediately.</p>
+                    <form onsubmit="event.preventDefault(); window.location.href='dashboard.html';">
+                        <div class="form-group">
+                            <label>Company Name</label>
+                            <input type="text" placeholder="e.g. Acme Corp" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Work Email</label>
+                            <input type="email" placeholder="you@company.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Monthly Orders</label>
+                            <select required>
+                                <option value="" disabled selected>Select volume...</option>
+                                <option value="0-500">0 - 500</option>
+                                <option value="500-5000">500 - 5,000</option>
+                                <option value="5000+">5,000+</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn-primary">Create Free Account</button>
+                        <p class="form-terms">No credit card required. 14-day free trial.</p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="logo-marquee">
+        <p class="marquee-title">Trusted by</p>
+        <div class="marquee-container">
+            <div class="marquee-track">
+                <!-- Local Reliable Logos -->
+                <div class="marquee-item"><img src="images/fedex.png" alt="FedEx"></div>
+                <div class="marquee-item"><img src="images/dhl.png" alt="DHL"></div>
+                <div class="marquee-item"><img src="images/ups.png" alt="UPS"></div>
+                <div class="marquee-item"><img src="images/amazon.png" alt="Amazon"></div>
+                
+                <!-- Cloud Logos -->
+                <div class="marquee-item"><img src="https://api.iconify.design/logos:shopify.svg" alt="Shopify"></div>
+                <div class="marquee-item"><img src="https://api.iconify.design/logos:woocommerce-icon.svg" alt="WooCommerce"></div>
+                <div class="marquee-item"><img src="https://api.iconify.design/logos:magento.svg" alt="Magento"></div>
+                <div class="marquee-item"><img src="https://api.iconify.design/logos:stripe.svg" alt="Stripe"></div>
+                <div class="marquee-item"><img src="https://api.iconify.design/logos:paypal.svg" alt="PayPal"></div>
+                
+                <!-- Duplicate for seamless scrolling -->
+                <div class="marquee-item"><img src="images/fedex.png" alt="FedEx"></div>
+                <div class="marquee-item"><img src="images/dhl.png" alt="DHL"></div>
+                <div class="marquee-item"><img src="https://images.unsplash.com/photo-1590247813693-5541d1c609fd?auto=format&fit=crop&q=80&w=100" alt="UPS" style="display:none;">
+                    <img src="images/ups.png" alt="UPS"></div>
+                <div class="marquee-item"><img src="images/amazon.png" alt="Amazon"></div>
+                <div class="marquee-item"><img src="https://api.iconify.design/logos:shopify.svg" alt="Shopify"></div>
+                <div class="marquee-item"><img src="https://api.iconify.design/logos:woocommerce-icon.svg" alt="WooCommerce"></div>
+                <div class="marquee-item"><img src="https://api.iconify.design/logos:magento.svg" alt="Magento"></div>
+                <div class="marquee-item"><img src="https://api.iconify.design/logos:stripe.svg" alt="Stripe"></div>
+                <div class="marquee-item"><img src="https://api.iconify.design/logos:paypal.svg" alt="PayPal"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="features-section">
+        <div class="section-header">
+            <h2>Everything you need to fulfill faster.</h2>
+            <p>Stop losing track of inventory. Start shipping with confidence.</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <img src="https://api.iconify.design/lucide:box.svg?color=%23ff751f" alt="Inventory Icon">
+                </div>
+                <h3>Real-time Inventory</h3>
+                <p>Track every SKU down to the exact bin location across multiple warehouses.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <img src="https://api.iconify.design/lucide:zap.svg?color=%23ff751f" alt="Fulfillment Icon">
+                </div>
+                <h3>Smart Pick & Pack</h3>
+                <p>Optimized routing for your warehouse staff to fulfill orders in record time.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <img src="https://api.iconify.design/lucide:bell.svg?color=%23ff751f" alt="Alerts Icon">
+                </div>
+                <h3>Low Stock Alerts</h3>
+                <p>Never accidentally oversell again. Get notified instantly when stock drops below thresholds.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="zigzag-section">
+        <div class="zigzag-container">
+            <div class="zigzag-row">
+                <div class="zigzag-content">
+                    <h2>Master your inventory in real-time.</h2>
+                    <p>Stop guessing what's in stock. TERA's dynamic dashboard provides a 360-degree view of your warehouse inventory, accurately tracking every SKU down to its specific bin location.</p>
+                    <ul class="zigzag-list">
+                        <li><span class="check-icon">✓</span> Prevent stockouts automatically</li>
+                        <li><span class="check-icon">✓</span> Multi-warehouse synchronization</li>
+                        <li><span class="check-icon">✓</span> Barcode scanning integration</li>
+                    </ul>
+                </div>
+                <div class="zigzag-image">
+                    <img src="images/inventory.png" alt="Inventory Management Illustration">
+                </div>
+            </div>
+            <div class="zigzag-row reverse">
+                <div class="zigzag-content">
+                    <h2>Fulfill orders at lightning speed.</h2>
+                    <p>Transform your chaotic packing station into a streamlined fulfillment engine. We automatically generate optimal routing paths for your pickers so they spend less time walking and more time shipping.</p>
+                    <ul class="zigzag-list">
+                        <li><span class="check-icon">✓</span> Smart pick-and-pack routing</li>
+                        <li><span class="check-icon">✓</span> Bulk label printing</li>
+                        <li><span class="check-icon">✓</span> Automated carrier selection</li>
+                    </ul>
+                </div>
+                <div class="zigzag-image">
+                    <img src="images/shipping.png" alt="Shipping Illustration">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="how-it-works" class="steps-section">
+        <div class="section-header">
+            <h2>How TERA Works</h2>
+            <p>A seamless workflow from your e-commerce store to your customer's door.</p>
+        </div>
+        <div class="steps-grid">
+            <div class="step-card">
+                <div class="step-number">1</div>
+                <h3>Connect Your Store</h3>
+                <p>Integrate directly with Shopify, WooCommerce, or Magento in one click. Orders sync instantly.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-number">2</div>
+                <h3>Receive & Organize</h3>
+                <p>Log incoming inventory through our barcode scanner. TERA tells you exactly which bin to place it in.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-number">3</div>
+                <h3>Pick, Pack, Ship</h3>
+                <p>Staff get optimized routing paths. Pack items, print labels automatically, and ship fast.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonial-section">
+        <div class="testimonial-container">
+            <div class="testimonial-content">
+                <div class="stars">★★★★★</div>
+                <blockquote>"TERA completely changed how we handle our fulfillment. We cut our mispick rate down to 0% and reduced shipping times by 40%. The ROI was immediate."</blockquote>
+                <div class="author">
+                    <strong>Sarah Jenkins</strong>
+                    <span>Operations Manager, Daily Goods</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="cta-container">
+            <h2>Ready to transform your warehouse?</h2>
+            <p>Join hundreds of e-commerce brands scaling faster with TERA.</p>
+            <div class="cta-buttons">
+                <a href="dashboard.html" class="btn-primary btn-large" style="background-color: white; color: var(--primary);">Start Free Trial</a>
+                <a href="contact.html" class="btn-secondary btn-large" style="border-color: white; color: white;">Talk to Sales</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 TERA Systems. <a href="about.html">About</a> | <a href="pricing.html">Pricing</a> | <a href="contact.html">Contact</a> | <a href="dashboard.html">Login to Dashboard</a></p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

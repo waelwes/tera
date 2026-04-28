@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TERA | E-commerce Warehouse Management</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2 style="display: flex; align-items: center;"><img src="logo/logo.png" alt="TERA Logo" style="height: 24px; margin-right: 10px;"></h2>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="active"><a href="#dashboard" onclick="showView('dashboard')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg> Dashboard</a></li>
+                    <li><a href="#inventory" onclick="showView('inventory')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg> Inventory</a></li>
+                    <li><a href="#inbound" onclick="showView('inbound')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><polyline points="9 15 12 12 15 15"></polyline></svg> Inbound (PO)</a></li>
+                    <li><a href="#orders" onclick="showView('orders')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg> Orders</a></li>
+                    <li><a href="#returns" onclick="showView('returns')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"></polyline><polyline points="23 20 23 14 17 14"></polyline><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"></path></svg> Returns (RMA)</a></li>
+                    <li><a href="#reports" onclick="showView('reports')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg> Reports</a></li>
+                </ul>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="index.html" class="logout-link" style="display: flex; align-items: center; gap: 10px; color: var(--text-muted); font-size: 0.9rem;">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 16px; height: 16px;"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                    Return to Website
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <header class="top-header">
+                <div class="search-bar">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    <input type="text" placeholder="Search SKU, Order #, or Product..." id="global-search">
+                </div>
+                <div class="header-actions">
+                    <button class="icon-btn notification-btn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+                        <span class="badge" id="alert-badge">0</span>
+                    </button>
+                    <button class="btn-primary" onclick="openAddModal()">+ Receive Stock</button>
+                    
+                    <div class="user-profile header-profile">
+                        <div class="avatar">W</div>
+                        <div class="user-info">
+                            <span class="user-name">Warehouse Admin</span>
+                            <span class="user-role">Manager</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="content-wrapper">
+                
+                <!-- Dashboard View -->
+                <div id="dashboard-view" class="view active">
+                    <div class="page-header">
+                        <h1>Overview</h1>
+                        <p class="text-muted">Welcome back! Here is today's warehouse status.</p>
+                    </div>
+
+                    <div class="kpi-grid">
+                        <div class="kpi-card">
+                            <div class="kpi-icon blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg></div>
+                            <div class="kpi-details">
+                                <h3>Total Active SKUs</h3>
+                                <p class="kpi-value" id="kpi-total-skus">0</p>
+                            </div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-icon red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg></div>
+                            <div class="kpi-details">
+                                <h3>Low Stock Alerts</h3>
+                                <p class="kpi-value" id="kpi-low-stock">0</p>
+                            </div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg></div>
+                            <div class="kpi-details">
+                                <h3>Orders to Pick</h3>
+                                <p class="kpi-value" id="kpi-pending-orders">24</p>
+                            </div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-icon purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg></div>
+                            <div class="kpi-details">
+                                <h3>Shipped Today</h3>
+                                <p class="kpi-value" id="kpi-shipped">112</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-tables">
+                        <div class="card">
+                            <div class="card-header">
+                                <h2>Critical Inventory</h2>
+                                <button class="btn-link" onclick="showView('inventory')">View All</button>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>SKU</th>
+                                            <th>Product Name</th>
+                                            <th>Stock</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="dashboard-critical-table">
+                                        <!-- Injected via JS -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Inventory View -->
+                <div id="inventory-view" class="view">
+                    <div class="page-header flex-between">
+                        <div>
+                            <h1>Inventory Database</h1>
+                            <p class="text-muted">Manage all warehouse stock levels and locations.</p>
+                        </div>
+                        <button class="btn-primary" onclick="openAddModal()">Add New Item</button>
+                    </div>
+
+                    <div class="card">
+                        <div class="table-filters">
+                            <input type="text" placeholder="Filter by name or SKU..." id="inventory-filter">
+                            <select id="status-filter">
+                                <option value="all">All Statuses</option>
+                                <option value="in_stock">In Stock</option>
+                                <option value="low_stock">Low Stock</option>
+                                <option value="out_of_stock">Out of Stock</option>
+                            </select>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>SKU</th>
+                                        <th>Product Information</th>
+                                        <th>Location (Bin)</th>
+                                        <th>Qty on Hand</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="inventory-table-body">
+                                    <!-- Injected via JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Orders View -->
+                <div id="orders-view" class="view">
+                    <div class="page-header">
+                        <h1>Order Fulfillment</h1>
+                        <p class="text-muted">Pick and pack pending orders.</p>
+                    </div>
+                    <div class="card">
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Order #</th>
+                                        <th>Customer</th>
+                                        <th>Items</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><span class="sku-tag">#ORD-8821</span></td>
+                                        <td><strong>John Smith</strong></td>
+                                        <td>3 items</td>
+                                        <td><span class="status-badge warning">Pending Pick</span></td>
+                                        <td><button class="action-btn">Start Picking</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="sku-tag">#ORD-8822</span></td>
+                                        <td><strong>Sarah Jenkins</strong></td>
+                                        <td>1 item</td>
+                                        <td><span class="status-badge success">Ready to Ship</span></td>
+                                        <td><button class="action-btn">Generate Label</button></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Inbound View -->
+                <div id="inbound-view" class="view">
+                    <div class="page-header">
+                        <h1>Inbound Shipments (PO)</h1>
+                        <p class="text-muted">Track and receive inventory from suppliers.</p>
+                    </div>
+                    <div class="card">
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>PO #</th>
+                                        <th>Supplier</th>
+                                        <th>ETA</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><span class="sku-tag">#PO-5510</span></td>
+                                        <td><strong>Global Electronics Ltd.</strong></td>
+                                        <td>Tomorrow</td>
+                                        <td><span class="status-badge success">In Transit</span></td>
+                                        <td><button class="action-btn">View Details</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="sku-tag">#PO-5511</span></td>
+                                        <td><strong>Home Goods Wholesalers</strong></td>
+                                        <td>Oct 24, 2023</td>
+                                        <td><span class="status-badge warning">Pending</span></td>
+                                        <td><button class="action-btn">Receive</button></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reports View -->
+                <div id="reports-view" class="view">
+                    <div class="page-header">
+                        <h1>Analytics & Reports</h1>
+                        <p class="text-muted">Deep dive into warehouse performance and stock turnover.</p>
+                    </div>
+                    <div class="kpi-grid">
+                        <div class="kpi-card">
+                            <div class="kpi-details">
+                                <h3>Pick Accuracy</h3>
+                                <p class="kpi-value">99.2%</p>
+                            </div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-details">
+                                <h3>Avg. Fulfillment Time</h3>
+                                <p class="kpi-value">4.2 hrs</p>
+                            </div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-details">
+                                <h3>Inventory Value</h3>
+                                <p class="kpi-value">$124,500</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Charts Row -->
+                    <div class="charts-grid">
+                        <div class="card chart-card">
+                            <div class="card-header">
+                                <h2>Orders Shipped (Last 7 Days)</h2>
+                            </div>
+                            <div style="padding: 1.5rem;">
+                                <canvas id="ordersChart" height="250"></canvas>
+                            </div>
+                        </div>
+                        <div class="card chart-card">
+                            <div class="card-header">
+                                <h2>Inventory by Category</h2>
+                            </div>
+                            <div style="padding: 1.5rem;">
+                                <canvas id="inventoryChart" height="250"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Top Selling SKUs</h2>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>SKU</th>
+                                        <th>Product</th>
+                                        <th>Units Sold (30d)</th>
+                                        <th>Trend</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><span class="sku-tag">ELEC-W01</span></td>
+                                        <td><strong>Wireless Headphones</strong></td>
+                                        <td>452</td>
+                                        <td><span class="status-badge success">↑ 12%</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="sku-tag">TECH-K44</span></td>
+                                        <td><strong>Mechanical Keyboard</strong></td>
+                                        <td>312</td>
+                                        <td><span class="status-badge success">↑ 5%</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Returns View -->
+                <div id="returns-view" class="view">
+                    <div class="page-header">
+                        <h1>Returns & RMAs</h1>
+                        <p class="text-muted">Process customer returns and quality inspections.</p>
+                    </div>
+                    <div class="card">
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>RMA #</th>
+                                        <th>Order Ref</th>
+                                        <th>Reason</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><span class="sku-tag">#RMA-102</span></td>
+                                        <td>#ORD-7712</td>
+                                        <td>Defective item</td>
+                                        <td><span class="status-badge warning">Awaiting Arrival</span></td>
+                                        <td><button class="action-btn">Process</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="sku-tag">#RMA-101</span></td>
+                                        <td>#ORD-7690</td>
+                                        <td>Wrong size</td>
+                                        <td><span class="status-badge danger">Inspecting</span></td>
+                                        <td><button class="action-btn">View</button></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Add/Edit Modal -->
+    <div class="modal-overlay" id="item-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="modal-title">Receive Stock</h2>
+                <button class="close-modal" onclick="closeAddModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="item-form">
+                    <input type="hidden" id="form-id">
+                    <div class="form-group">
+                        <label>SKU</label>
+                        <input type="text" id="form-sku" required placeholder="e.g. ELEC-001">
+                    </div>
+                    <div class="form-group">
+                        <label>Product Name</label>
+                        <input type="text" id="form-name" required placeholder="Product title">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Quantity</label>
+                            <input type="number" id="form-qty" required min="0" value="0">
+                        </div>
+                        <div class="form-group">
+                            <label>Warehouse Location</label>
+                            <input type="text" id="form-loc" required placeholder="e.g. A1-Bin4">
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn-secondary" onclick="closeAddModal()">Cancel</button>
+                        <button type="submit" class="btn-primary">Save Item</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>
